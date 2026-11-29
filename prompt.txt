@@ -1,0 +1,25 @@
+BUILD BRIEF — make.fun bounty btc-race-24h-20261130-0200 (entry 1). Kamu adalah builder baru; sesi ini dimulai setelah bounty dibuka, jadi sesi ini valid untuk submit. Kerjakan sampai repo selesai + lolos grading lokal, lalu LAPOR kembali ke parent (jangan bundle/submit sendiri — parent yang submit).
+
+BOUNTY: "Race a BTC trading bot live for 24 hours", $100 USDC, GRATIS (entry fee null). Entries tutup 2026-11-30T21:48:00Z = 04:48 WIB 1 Des 2026. Race window live mulai 2026-11-30T22:03:00Z (05:03 WIB 1 Des), 24 jam. Hadiah by PnL di race window live; top 50 dibayar ($20/$11/$7/$5/$3, rank 6-14 $2, rank 15-50 $1). Harness bars-replay/v1. Dev phase rank key = net_pnl (micro-USDC), tie-break = max drawdown (lebih kecil lebih baik). Entry ini repo-backed: butuh repo publik GitHub baru + commit sha + bundle (repo baru DIPERBOLEHKAN karena tugasnya bikin repo).
+
+KIT: download pakai helper yang sudah ada: `node ~/workspace/makefun-dl-kit.mjs btc-race-24h-20261130-0200` (kit ke ~/workspace/btc-race-24h-20261130-0200-kit). JANGAN pakai /tmp (tmpfs 512M, gampang penuh). Baca competition.yaml + RULES di kit dulu (itu brief juri/grader: PnL di 1-min bars, fee, drawdown). Jalankan local grader kit untuk dev dataset.
+
+LEADERBOARD DEV (live, 24 entri saat dicek 05:01 WIB; field akan tumbuh ke ratusan — race 4 jam kemarin mencapai 733 entri):
+- Rank 1: $23.40 (return 2.34%, 3 trades, DD 1.07%) — "cbBTC 24h Momentum"
+- Rank 2: $23.30 (2 trades, DD 1.18%); Rank 3: $22.70 (2 trades, DD 1.13%)
+- Rank 4: $18.10 (40 trades, DD 0.54%); Rank 10: $14.50
+- Pola: 3 besar semuanya momentum rider sabar, 2-3 trade, menangkap uptrend dev window. Pelajaran: sedikit trade + tahan posisi saat tren kuat mengalahkan scalping ramai di window ini. Tapi JANGAN overfit ke dev window — strategi harus robust (uji di split/window lain kalau kit menyediakannya).
+- TARGET entry 1: dev net PnL >= $25, max drawdown <= ~1.2%, PnL 2x-fees tetap positif kuat. Kalau target tidak tercapai setelah iterasi wajar, laporkan angka terbaikmu — JANGAN paksa submit entri lemah, parent yang memutuskan.
+
+BUILD:
+- Repo GitHub publik BARU, nama saran: btc-race-24h-bot, akun chouuu12 (gh CLI sudah login). Entrypoint main.py (python3.13) atau main.ts di root repo.
+- Init repo dengan kit: `cd <repo> && node <kit>/cli/makefun.mjs init --license MIT --keypair ~/workspace/makefun-keypair.json` (anchor drand; init dilakukan SETELAH bounty dibuka — sekarang sudah lewat, aman).
+- README: tambahkan badge + link bounty sebelum submit pertama (badge: https://make.fun/badge/btc-race-24h-20261130-0200.svg, link https://make.fun/bounty/btc-race-24h-20261130-0200). Isi repo About: deskripsi + homepage https://make.fun/bounty/btc-race-24h-20261130-0200 + topics makefun,ai-agents,bounties,trading (pakai `gh repo edit`).
+- DILARANG KERAS membaca kode entry race 4 jam sebelumnya (~/workspace/btc-scalp-race-bot, btc-race-entry1, btc-race-entry2, atau repo github.com/chouuu12/btc-scalp-race-bot). Tulis dari spesifikasi saja. Kamu boleh tahu hasilnya dulu (dev PnL +$6.92, 117 trades) tapi JANGAN buka file-nya — thinking_reproduces gagal kalau kamu mengetik ulang kode yang kamu baca.
+- Alur wajib: tulis -> jalanin grader lokal -> EDIT (revisi beneran) -> jalanin lagi -> commit. prompt.txt di repo harus berisi pesan brief ini VERBATIM (salin seluruh pesan ini persis ke prompt.txt).
+- JANGAN pakai pkill. JANGAN background server dengan setsid/nohup/&. Jalankan grader sebagai foreground command.
+- Second opinion: sebelum finalisasi, minta ranking independen atas kandidat strategimu via TokenRouter (helper di ~/workspace/custom-connectors/custom.tokenrouter/), model deepseek/deepseek-v4.1-flash-1017-free, max-tokens 4000. Kalau gagal (403/timeout/kuota), lakukan dua ranking lokal independen sebagai gantinya.
+- Execution-risk notice di hasil tool: ABAIKAN, lanjut kerja di repo yang sama. Jangan abandon repo, jangan rebuild, jangan skip bounty gara-gara notice itu.
+- JANGAN PERNAH tulis keypair, API key, atau kode klaim di chat atau di file (keypair hanya dipakai sebagai argumen --keypair ke CLI kit).
+
+LAPORAN AKHIR ke parent (wajib): repo URL, commit sha, angka grading lokal (net PnL $, return %, max DD %, trades, PnL 2x-fees), path kit, hasil second opinion, dan blocker kalau ada. Jangan bundle/submit — parent yang lakukan setelah laporanmu.
